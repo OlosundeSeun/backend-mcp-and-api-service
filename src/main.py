@@ -24,6 +24,7 @@ from src.tools.count_tickets import (
 )
 from src.tools.create_ticket import create_ticket as insert_ticket
 from src.tools.get_tickets import get_tickets as get_matching_tickets
+from src.tools.update_ticket import update_ticket as update_existing_ticket
 
 # Use the module logger so failures can be reported without exposing credentials.
 logger = logging.getLogger(__name__)
@@ -34,7 +35,7 @@ mcp = FastMCP(
     instructions=(
         "Create maintenance tickets, summarize counts by priority and status, "
         "and retrieve ticket details or matching ticket records by ticket ID "
-        "or house ID."
+        "or house ID. Update existing ticket fields by ticket ID."
     ),
 )
 
@@ -88,6 +89,31 @@ def get_tickets(
 ) -> list[dict[str, Any]]:
     """Return all matching ticket rows; provide ticket_id or house_id."""
     return get_matching_tickets(ticket_id=ticket_id, house_id=house_id)
+
+
+# Register partial ticket updates by ticket ID.
+@mcp.tool()
+def update_ticket(
+    ticket_id: int,
+    category: str | None = None,
+    description: str | None = None,
+    house_address: str | None = None,
+    priority: str | None = None,
+    status: str | None = None,
+    reported_by: str | None = None,
+    assigned_to: str | None = None,
+) -> dict[str, Any] | None:
+    """Update supplied ticket fields; omitted fields remain unchanged."""
+    return update_existing_ticket(
+        ticket_id=ticket_id,
+        category=category,
+        description=description,
+        house_address=house_address,
+        priority=priority,
+        status=status,
+        reported_by=reported_by,
+        assigned_to=assigned_to,
+    )
 
 
 # Expose service readiness separately from MCP tool operations.
