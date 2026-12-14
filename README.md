@@ -70,6 +70,12 @@ returns all ticket fields when given either `ticket_id` or `house_id` (provide
 exactly one identifier). The `get_tickets` tool accepts the same identifiers
 and returns a list of all matching ticket rows.
 
+The `update_ticket` tool updates one or more supplied fields on the ticket
+identified by the required `ticket_id`. Supported fields are `category`,
+`description`, `house_address`, `priority`, `status`, `reported_by`, and
+`assigned_to`; fields not provided remain unchanged. It returns the updated
+ticket, or `null` if no ticket has that ID.
+
 Run unit tests with:
 
 ```powershell

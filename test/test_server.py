@@ -79,6 +79,25 @@ class MCPServerTests(unittest.TestCase):
         )
         self.assertEqual(tickets_tool.inputSchema.get("required", []), [])
 
+    def test_ticket_update_tool_is_registered_with_ticket_id_and_editable_fields(self):
+        tools = asyncio.run(mcp.list_tools())
+        update_tool = next(tool for tool in tools if tool.name == "update_ticket")
+
+        self.assertEqual(
+            set(update_tool.inputSchema["properties"]),
+            {
+                "ticket_id",
+                "category",
+                "description",
+                "house_address",
+                "priority",
+                "status",
+                "reported_by",
+                "assigned_to",
+            },
+        )
+        self.assertEqual(update_tool.inputSchema.get("required"), ["ticket_id"])
+
 
 if __name__ == "__main__":
     unittest.main()
